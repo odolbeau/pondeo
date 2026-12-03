@@ -37,12 +37,9 @@ changing it, touch the command (or rebuild with `make db-reset`) to re-run the i
 ## PostgreSQL major upgrades
 
 A new major version of PostgreSQL can't read the data directory of the previous
-one. Since all the data is imported, there is nothing to dump and restore: each
-major version gets its own Compose volume, which the deployment fills from
-scratch. The site is incomplete until the imports are done.
-
-The previous volume is left untouched, so rolling back means restoring the
-previous compose file. Remove it by hand once the upgrade is confirmed.
+one. Since all the data comes from the imports, nothing needs to be dumped and
+restored: stop the stack, empty the database directory on the server, then
+deploy. The site is incomplete until the imports are done.
 
 The `serverVersion` of `DATABASE_URL` must follow, including in the server's
 `.env`.

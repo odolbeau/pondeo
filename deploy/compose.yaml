@@ -16,8 +16,8 @@ services:
       retries: 5
       start_period: 30s
     volumes:
-      # One volume per PostgreSQL major version (see docs/deployment.md).
-      - database_data_19:/var/lib/postgresql
+      # Mounted on /var/lib/postgresql (not .../data) as the 18+ images expect.
+      - database_data:/var/lib/postgresql
     restart: unless-stopped
 
   php:
@@ -40,4 +40,4 @@ services:
     restart: unless-stopped
 
 volumes:
-  database_data_19:
+  database_data:
