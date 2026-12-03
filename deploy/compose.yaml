@@ -5,7 +5,7 @@
 
 services:
   database:
-    image: postgis/postgis:16-3.5
+    image: postgis/postgis:19-3.7
     env_file: .env
     healthcheck:
       # Over TCP: on a fresh volume, the entrypoint first runs a temporary
@@ -16,7 +16,8 @@ services:
       retries: 5
       start_period: 30s
     volumes:
-      - database_data:/var/lib/postgresql/data
+      # One volume per PostgreSQL major version (see docs/deployment.md).
+      - database_data_19:/var/lib/postgresql
     restart: unless-stopped
 
   php:
@@ -39,4 +40,4 @@ services:
     restart: unless-stopped
 
 volumes:
-  database_data:
+  database_data_19:

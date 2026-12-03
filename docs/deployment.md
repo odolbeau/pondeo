@@ -34,6 +34,19 @@ import, and only it. The code the command delegates to is not tracked: after
 changing it, touch the command (or rebuild with `make db-reset`) to re-run the import.
 `--download` runs an import regardless, and `make db-reset` rebuilds everything.
 
+## PostgreSQL major upgrades
+
+A new major version of PostgreSQL can't read the data directory of the previous
+one. Since all the data is imported, there is nothing to dump and restore: each
+major version gets its own Compose volume, which the deployment fills from
+scratch. The site is incomplete until the imports are done.
+
+The previous volume is left untouched, so rolling back means restoring the
+previous compose file. Remove it by hand once the upgrade is confirmed.
+
+The `serverVersion` of `DATABASE_URL` must follow, including in the server's
+`.env`.
+
 ## Server side
 
 The server only holds what is specific to it: a restricted `pondeo-deploy`
